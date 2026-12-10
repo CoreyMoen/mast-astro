@@ -84,14 +84,33 @@ beside a panel styled by the tokens it edits. It works in three phases.
    composition, whitespace), each declared with words for what its ends
    mean. Set them by hand, hand an agent a brief like "serious,
    editorial, lots of air", or tune by eye on the example pages.
-3. **Training**: an agent generates pages from the section recipes, you
-   comment on their sections, and the agent distills the comments into
-   the `mast-design` skill, so any later "build me a page about…" comes
-   out in the project's own taste.
+3. **Training**: an agent generates pages from the section recipes
+   (`src/training/pages/`, served at `/training/*`), you comment on their
+   sections, and the agent distills the comments into the `mast-design`
+   skill, so any later "build me a page about…" comes out in the
+   project's own taste.
 
 The panel keeps to quick, visual choices; anything richer is code, for
-you or your agent. The tuner is dev-only and never ships. Details are in
-[docs/dials.md](docs/dials.md).
+you or your agent. The tuner is dev-only and never ships: it isn't in a
+build, so there's no hosted URL for it.
+
+**The training loop with an agent.** Comments go to
+`src/training/feedback.json`. Ask your agent to listen (the panel's
+**Copy prompt** gives it the words): it runs `npm run tuner:listen`,
+edits each page as you comment, and closes each comment with
+`npm run tuner:done -- <id> "<reply>"`, which shows up in the panel.
+When a round is done, ask it to distill: the comments become rules in
+`.agents/skills/mast-design/SKILL.md`, which every agent reads before
+building a page. The agent side is the `mast-train` skill.
+
+**On a phone.** The tuner works on a phone too (the panel becomes a
+bottom sheet; pan with one finger, pinch to zoom). Start the dev server
+on your computer with `npm run dev -- --host`, then open
+`http://<your-computer's-LAN-IP>:4321/tuner` on a phone on the same
+Wi-Fi. Comments and saves still write to the files on your computer, so
+an agent running there picks them up as usual.
+
+Details are in [docs/dials.md](docs/dials.md).
 
 ## Theming
 

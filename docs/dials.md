@@ -179,6 +179,21 @@ recipes that fit, and freeze or delete them as pages become bespoke.
 - The pages on each canvas are listed in `phases` at the top of
   `src/tuner/Tuner.astro`.
 
+### On a phone
+
+The tuner adapts below tablet width: the panel becomes a bottom sheet
+that folds to its header (and folds itself when commenting turns on), one
+finger pans, two pinch-zoom, and `Fit` frames the first page. Because it
+only exists under `astro dev`, reach it over your local network:
+
+```sh
+npm run dev -- --host   # prints a Network URL, e.g. http://192.168.1.20:4321
+```
+
+Open `<that URL>/tuner` on a phone on the same Wi-Fi. Saves and training
+comments write to the files on the computer running the server, so an
+agent listening there (`npm run tuner:listen`) works the same way.
+
 ## Details
 
 The Details phase shows `/tuner/base-styles` (palette, type ladder, buttons

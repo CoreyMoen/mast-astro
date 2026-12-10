@@ -40,7 +40,8 @@ adding one.
   `src/training/pages/` served at `/training/*` in dev, with section
   comments saved to `src/training/feedback.json`; an agent picks them up
   live with `npm run tuner:listen` and closes them with
-  `npm run tuner:done`). Nothing in it ships.
+  `npm run tuner:done`). Nothing in it ships. On a phone:
+  `npm run dev -- --host`, then the LAN URL + `/tuner`.
   See `docs/dials.md`.
 - `src/content/blog/` — the demo blog as an Astro content collection:
   one Markdown file per post, schema-validated by `src/content.config.ts`
