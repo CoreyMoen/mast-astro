@@ -1,16 +1,18 @@
 name: Publish to npm
 
-# Publishes the version in package.json to npm. Run it by hand from the
-# Actions tab, or push a v* tag. Needs the NPM_TOKEN repository secret
-# (an npm access token that can publish to the @nocodesupplyco scope).
+# Publishes the version in package.json to npm when a GitHub release is
+# published (the Actions tab can also run it by hand). There is no npm
+# token: it authenticates with npm Trusted Publishing (OIDC), which is set
+# up on npmjs.com under the package's Settings → Trusted Publisher and
+# names this repository and this workflow file.
 on:
+  release:
+    types: [published]
   workflow_dispatch:
-  push:
-    tags: ["v*"]
 
 permissions:
   contents: read
-  id-token: write # npm provenance
+  id-token: write # OIDC for Trusted Publishing and provenance
 
 jobs:
   publish:
@@ -20,11 +22,21 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           cache: npm
-          node-version: lts/*
+          node-version: 24 # Trusted Publishing needs npm 11.5.1 or newer
           registry-url: https://registry.npmjs.org
       - run: npm ci
       - run: npm run check
       - run: npm run build
+      - name: Check the release tag matches package.json
+        if: github.event_name == 'release'
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [ "$TAG" != "v$version" ]; then
+            echo "::error::Release tag $TAG does not match package.json version $version (expected v$version)."
+            exit 1
+          fi
       - name: Skip if this version is already on npm
         id: published
         run: |
@@ -36,5 +48,3 @@ jobs:
           fi
       - if: steps.published.outputs.skip != 'true'
         run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
