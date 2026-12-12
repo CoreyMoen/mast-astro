@@ -1,0 +1,13 @@
+---
+/** Site chrome for the Home / About / Contact example pages. */
+import { Button, Nav } from "@nocodesupplyco/mast-astro";
+import Logo from "@/components/Logo.astro";
+---
+
+<Nav logoHref="/examples/home">
+  <Logo slot="logo" class="u-w-100" />
+  <a href="/examples/home" class="nav-link">Home</a>
+  <a href="/examples/about" class="nav-link">About</a>
+  <a href="/examples/contact" class="nav-link">Contact</a>
+  <Button slot="cta" href="/examples/contact">Start a project</Button>
+</Nav>

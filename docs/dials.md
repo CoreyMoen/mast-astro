@@ -98,6 +98,22 @@ without them.
 **Detaching** a token from its dial is replacing the `calc()` with a
 literal. That's the escape hatch for "the cards should be 2px regardless".
 
+## In a project that installs the package
+
+The registry and the tuner live in the Mast repo, so a project using
+`@nocodesupplyco/mast-astro` from npm sets its dials where it sets
+everything else:
+
+- **Token dials** are the `--dial-*` lines at the top of the
+  `src/styles/theme.css` that `npx @nocodesupplyco/mast-astro init`
+  writes. Change a number and every token derived from it follows.
+- **Choice dials** stay at the package defaults. Pass a recipe its own
+  with the `choices` prop:
+  `<Hero choices={{ alignment: "left", composition: "editorial" }} … />`.
+- **The tuner** (`/tuner`) is not part of the package. To use it, start
+  from the repo as a template instead (see
+  [getting started](getting-started.md)).
+
 ## The registry: `src/dials.ts`
 
 Every dial is declared once, with its range or stops, a description, and
@@ -161,12 +177,12 @@ recipes that fit, and freeze or delete them as pages become bespoke.
 ## The tuner
 
 `npm run dev`, then open **`/tuner`**. It's injected by
-`src/tuner/integration.mjs` in dev only; nothing ships in a build.
+`site/tuner/integration.mjs` in dev only; nothing ships in a build.
 
 - Each phase has its own canvas of full-length desktop frames (and 390px
   frames). Scroll to pan, ⌘/Ctrl-scroll to zoom, drag the background or
   hold Space to pan over a frame, `0` to fit.
-- The panel is generated from `src/dials.ts` and `src/tuner/details.ts`,
+- The panel is generated from `src/dials.ts` and `site/tuner/details.ts`,
   and it's built from Mast's own classes and tokens, so it takes on the
   system as you tune.
 - Token controls and token dials move instantly. Choice dials post their
@@ -177,13 +193,13 @@ recipes that fit, and freeze or delete them as pages become bespoke.
   `value:` lines in `src/dials.ts`. **Copy** puts the current positions,
   with what they mean, on the clipboard for your agent.
 - The pages on each canvas are listed in `phases` at the top of
-  `src/tuner/Tuner.astro`.
+  `site/tuner/Tuner.astro`.
 
 ## Details
 
 The Details phase shows `/tuner/base-styles` (palette, type ladder, buttons
 in their hover and focus states, inputs, icons, cards) next to the home
-page. Its controls are listed in `src/tuner/details.ts`, a short list on
+page. Its controls are listed in `site/tuner/details.ts`, a short list on
 purpose: palette colors, theme roles, heading and body fonts and weights,
 button radius, padding, and colors (fill, label, hover, secondary
 outline), the focus ring, input borders, card radius, and icon weight.
@@ -212,12 +228,12 @@ a page and get one that fits the system. It's a loop, run with the
 `mast-train` skill:
 
 1. **Generate.** An agent writes a batch of pages in
-   `src/training/pages/` (`batch-01-product.astro`, …), built only from
+   `site/training/pages/` (`batch-01-product.astro`, …), built only from
    recipes, `choices` overrides, and bespoke Section/Row/Col sections.
    They're injected at `/training/<name>` in dev and never built.
 2. **Review.** In the Training phase, turn on commenting and click a
    section: mark it keep, refine, or avoid, with a note. Comments land in
-   `src/training/feedback.json` with the page, section index, recipe,
+   `site/training/feedback.json` with the page, section index, recipe,
    variant, and heading. For live changes, start the agent listening
    first (the panel's **Copy prompt**): it runs `npm run tuner:listen` in
    the background, which waits for comments and prints them, edits the

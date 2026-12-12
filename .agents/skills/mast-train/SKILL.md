@@ -11,9 +11,9 @@ the "Training" section of `docs/dials.md`.
 
 | File | What it holds |
 |---|---|
-| `src/training/pages/*.astro` | Generated pages, served at `/training/<name>` in dev only, never built |
-| `src/training/feedback.json` | `comments` (status `open` → `working` → `done`) and `distilled` (already folded in) |
-| `npm run tuner:listen` / `tuner:done` | The agent's side of live review (`src/tuner/cli.mjs`) |
+| `site/training/pages/*.astro` | Generated pages, served at `/training/<name>` in dev only, never built |
+| `site/training/feedback.json` | `comments` (status `open` → `working` → `done`) and `distilled` (already folded in) |
+| `npm run tuner:listen` / `tuner:done` | The agent's side of live review (`site/tuner/cli.mjs`) |
 | `.agents/skills/mast-design/SKILL.md` | The distilled taste: what agents read before building a page |
 
 ## 1. Generate a batch
