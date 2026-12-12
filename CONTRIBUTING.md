@@ -53,11 +53,16 @@ conventions above and why they exist — read it before framework work.
 1. Bump `version` in `package.json` (Mast is `0.x`: bump the minor for
    breaking changes to classes, props or tokens, the patch otherwise).
 2. `npm pack --dry-run` and check the file list.
-3. Merge to `main`, then run the **Publish to npm** workflow from the
-   Actions tab (or push a `v*` tag). It publishes with the `NPM_TOKEN`
-   repository secret and skips a version that is already on npm.
-4. Tag the commit and write release notes on GitHub, calling out anything
-   renamed or removed.
+3. Merge to `main`, then publish a GitHub release tagged `v<version>`
+   (for example `v0.2.0`) with notes that call out anything renamed or
+   removed. Publishing the release runs the **Publish to npm** workflow,
+   which fails if the tag and `package.json` disagree and skips a version
+   that is already on npm.
+
+The workflow has no npm token. It authenticates with npm
+[Trusted Publishing](https://docs.npmjs.com/trusted-publishers), set up
+on npmjs.com under the package's Settings for this repository and
+`publish.yml`, so renaming the workflow file means updating it there.
 
 ## Reporting issues
 
