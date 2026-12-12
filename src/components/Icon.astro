@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import type { HTMLAttributes } from "astro/types";
-import { getChoices } from "@/dials.ts";
+import { getChoices } from "../dials.ts";
 
 interface Props extends HTMLAttributes<"span"> {
   /** Phosphor icon name, e.g. "arrow-right". */

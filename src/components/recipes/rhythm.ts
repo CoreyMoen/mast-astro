@@ -3,7 +3,7 @@
  * share these so a dial means the same thing in every section; anything
  * specific to one recipe stays in that recipe.
  */
-import type { Choices } from "@/dials.ts";
+import type { Choices } from "../../dials.ts";
 
 type Span = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
 

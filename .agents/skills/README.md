@@ -14,6 +14,15 @@ Nothing here is Claude-specific.
 | `mast-train` | The training loop behind `mast-design`: generating example pages, reading the tuner's section comments, and distilling them. |
 | `mast-migrate` | Converting a Mast for Webflow site or export into this Astro project, including CMS collections. |
 
+## In projects that use the npm package
+
+`mast-build` ships inside the `@nocodesupplyco/mast-astro` package. `npx @nocodesupplyco/mast-astro init`
+copies it into the project's `.agents/skills/mast-build/` and links
+`.claude/skills/mast-build` to it (or copies, where symlinks aren't
+allowed). Re-running `init` after an upgrade refreshes it. Its `evals/`
+folder stays in this repo. `mast-migrate` is repo-only for now: it leans on
+the style-guide pages in `site/` as worked examples.
+
 ## Why this directory
 
 `.agents/skills/` is the cross-agent convention: Gemini CLI reads it as an

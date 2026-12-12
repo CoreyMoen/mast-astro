@@ -1,5 +1,5 @@
 {
-  "name": "mast-astro",
+  "name": "@nocodesupplyco/mast-astro",
   "type": "module",
   "version": "0.1.0",
   "description": "Mast, a minimal component-first CSS framework, rebuilt for Astro",
@@ -9,26 +9,47 @@
     "design-system",
     "components",
     "mast",
-    "webflow"
+    "webflow",
+    "astro-component"
   ],
-  "homepage": "https://github.com/CoreyMoen/mast-astro#readme",
+  "homepage": "https://github.com/nocodesupplyco/mast-astro#readme",
   "bugs": {
-    "url": "https://github.com/CoreyMoen/mast-astro/issues"
+    "url": "https://github.com/nocodesupplyco/mast-astro/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/CoreyMoen/mast-astro.git"
+    "url": "git+https://github.com/nocodesupplyco/mast-astro.git"
   },
   "license": "MIT",
-  "author": "Corey Moen",
+  "author": "No-Code Supply Co.",
   "engines": {
     "node": ">=22.12.0"
   },
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles": "./src/styles/global.css",
+    "./styles/*": "./src/styles/*",
+    "./components/*": "./src/components/*",
+    "./layouts/*": "./src/layouts/*",
+    "./scripts/*": "./src/scripts/*",
+    "./dials": "./src/dials.ts",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "mast-astro": "./bin/mast-astro.mjs"
+  },
+  "files": [
+    "src",
+    "bin",
+    "docs",
+    ".agents/skills/mast-build",
+    "!.agents/skills/mast-build/evals"
+  ],
   "scripts": {
     "dev": "astro dev",
     "check": "astro check",
-    "tuner:listen": "node src/tuner/cli.mjs listen",
-    "tuner:done": "node src/tuner/cli.mjs done",
+    "tuner:listen": "node site/tuner/cli.mjs listen",
+    "tuner:done": "node site/tuner/cli.mjs done",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
@@ -36,15 +57,21 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
-    "@phosphor-icons/core": "^2.1.1",
-    "astro": "^7.2.4"
+    "@phosphor-icons/core": "^2.1.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
     "@types/node": "^26.2.0",
+    "astro": "^7.2.4",
     "playwright-core": "^1.62.1",
     "prettier": "^3.9.6",
     "prettier-plugin-astro": "^0.14.1",
     "typescript": "^6.0.3"
+  },
+  "peerDependencies": {
+    "astro": "^7.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

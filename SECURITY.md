@@ -5,7 +5,7 @@
 Please **do not** open a public issue for security vulnerabilities.
 
 Instead, report them privately via
-[GitHub Security Advisories](https://github.com/CoreyMoen/mast-astro/security/advisories/new).
+[GitHub Security Advisories](https://github.com/nocodesupplyco/mast-astro/security/advisories/new).
 You should receive a response within a few days.
 
 ## Scope notes

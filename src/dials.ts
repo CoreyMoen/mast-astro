@@ -16,7 +16,7 @@
  *
  * Each dial belongs to a tuner phase: most are "expression"; a few
  * build-time settings that can't be a CSS token (the icon weight) sit in
- * "details" beside the token controls of src/tuner/details.ts.
+ * "details" beside the token controls of site/tuner/details.ts.
  *
  * Adding a dial: add an entry below, then reference `var(--dial-<name>)`
  * in CSS (token) or read `getChoices()` where it applies (choice). The
