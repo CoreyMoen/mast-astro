@@ -53,8 +53,11 @@ conventions above and why they exist — read it before framework work.
 1. Bump `version` in `package.json` (Mast is `0.x`: bump the minor for
    breaking changes to classes, props or tokens, the patch otherwise).
 2. `npm pack --dry-run` and check the file list.
-3. `npm publish`, then tag the commit and write release notes on GitHub,
-   calling out anything renamed or removed.
+3. Merge to `main`, then run the **Publish to npm** workflow from the
+   Actions tab (or push a `v*` tag). It publishes with the `NPM_TOKEN`
+   repository secret and skips a version that is already on npm.
+4. Tag the commit and write release notes on GitHub, calling out anything
+   renamed or removed.
 
 ## Reporting issues
 
