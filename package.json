@@ -1,7 +1,7 @@
 {
   "name": "@nocodesupplyco/mast-astro",
   "type": "module",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Mast, a minimal component-first CSS framework, rebuilt for Astro",
   "keywords": [
     "astro",
